@@ -1,0 +1,286 @@
+/* Fluxo 3D da Porto Belo (DeliveryFlow) — seção com scroll fixo. */
+.delivery-flow {
+  --df-accent: #ff3845;
+  --df-bg: #07152d;
+  position: relative;
+  height: 620vh;
+  background: var(--df-bg);
+  color: #fff;
+}
+
+.delivery-flow__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.62fr) 1.38fr;
+  gap: clamp(1.2rem, 3vw, 3rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1rem, 4vw, 5rem);
+  overflow: hidden;
+}
+
+.delivery-flow__kicker {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--df-accent);
+}
+
+.delivery-flow__copy h2 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.delivery-flow__steps {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.delivery-flow__steps li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0.5rem 0.9rem;
+  border-left: 2px solid rgb(255 255 255 / 0.14);
+  opacity: 0.45;
+  transition:
+    opacity 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
+}
+
+.delivery-flow__steps li.is-active {
+  opacity: 1;
+  border-color: var(--df-accent);
+  transform: translateX(6px);
+}
+
+.delivery-flow__steps li.is-done {
+  opacity: 0.7;
+}
+
+.delivery-flow__steps span {
+  padding-top: 0.12rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--df-accent);
+}
+
+.delivery-flow__steps p {
+  margin: 0;
+  font-size: 0;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.75);
+  transition: font-size 0.3s ease;
+}
+
+.delivery-flow__steps li.is-active p {
+  font-size: 0.92rem;
+}
+
+.delivery-flow__steps strong {
+  display: block;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.delivery-flow__steps li.is-active strong {
+  margin-bottom: 0.2rem;
+}
+
+.delivery-flow__note {
+  margin: 0.9rem 0 0;
+  font-size: 0.72rem;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.delivery-flow__stage {
+  position: relative;
+  height: min(78vh, 680px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 10px;
+  background: linear-gradient(#c9d7ea, #a9bcd4);
+}
+
+.delivery-flow__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.delivery-flow__labels span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgb(255 56 69 / 0.7);
+  border-radius: 4px;
+  background: rgb(7 21 45 / 0.82);
+  font:
+    700 0.64rem/1 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.delivery-flow__labels span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: rgb(255 56 69 / 0.8);
+}
+
+.delivery-flow__labels span.is-on {
+  opacity: 1;
+}
+
+.delivery-flow__hud {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: grid;
+  gap: 0.3rem;
+  min-width: 220px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 8px;
+  background: rgb(7 21 45 / 0.8);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.delivery-flow__hud span {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.delivery-flow__hud span b {
+  color: var(--df-accent);
+}
+
+.delivery-flow__hud strong {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 0.98rem;
+  color: #fff;
+}
+
+.delivery-flow__hud i {
+  display: block;
+  height: 3px;
+  background: rgb(255 255 255 / 0.15);
+}
+
+.delivery-flow__hud i b {
+  display: block;
+  height: 100%;
+  background: var(--df-accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.delivery-flow__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    700 0.72rem/1 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0f2a55;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.delivery-flow__stage:not(.is-loading) .delivery-flow__loading {
+  opacity: 0;
+}
+
+.delivery-flow__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .delivery-flow {
+    height: 520vh;
+  }
+
+  .delivery-flow__sticky {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+    gap: 0.8rem;
+    padding: 1rem 1rem 1.2rem;
+  }
+
+  .delivery-flow__copy h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1.35rem;
+  }
+
+  .delivery-flow__kicker {
+    margin-bottom: 0.3rem;
+  }
+
+  .delivery-flow__steps li:not(.is-active),
+  .delivery-flow__note {
+    display: none;
+  }
+
+  .delivery-flow__steps li.is-active {
+    transform: none;
+  }
+
+  .delivery-flow__stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .delivery-flow__hud {
+    right: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.6rem;
+    min-width: 0;
+  }
+
+  .delivery-flow__labels span {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-flow__steps li,
+  .delivery-flow__steps p {
+    transition: none;
+  }
+}
