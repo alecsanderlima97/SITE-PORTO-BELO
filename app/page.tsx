@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { QuoteForm } from './QuoteForm';
 import { ServiceMap } from './ServiceMap';
 import { FleetCarousel } from './FleetCarousel';
+import { DeliveryFlow } from './DeliveryFlow';
 
 const whatsappUrl =
   'https://wa.me/5515996098202?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Porto%20Belo%20Transportes%20e%20quero%20solicitar%20um%20or%C3%A7amento.';
@@ -51,7 +52,7 @@ export default function Home() {
   };
 
   return (
-    <main className="freight-page min-h-screen overflow-x-hidden bg-background pb-16 text-foreground sm:pb-0">
+    <main className="freight-page min-h-screen overflow-x-clip bg-background pb-16 text-foreground sm:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -86,6 +87,9 @@ export default function Home() {
           </a>
 
           <nav className="hidden items-center gap-7 text-sm font-semibold text-white/82 md:flex">
+            <a href="#como-funciona" className="hover:text-white">
+              Como funciona
+            </a>
             <a href="#servicos" className="hover:text-white">
               Serviços
             </a>
@@ -160,6 +164,8 @@ export default function Home() {
           <FleetCarousel />
         </div>
       </section>
+
+      <DeliveryFlow />
 
       <QuoteForm />
 
