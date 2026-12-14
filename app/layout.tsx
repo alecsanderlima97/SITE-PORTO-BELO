@@ -37,7 +37,22 @@ export const metadata: Metadata = {
     title: 'Porto Belo Transportes | Fretes locais e interestaduais',
     description:
       'Transporte de cargas de até 5 toneladas, com atendimento local, regional e interestadual sob consulta.',
-    images: ['/frota-industrial-adesivada.png'],
+    images: [
+      {
+        url: '/og-porto-belo.jpg',
+        width: 1200,
+        height: 630,
+        type: 'image/jpeg',
+        alt: 'Frota completa da Porto Belo Transportes reunida em um pátio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Porto Belo Transportes | Fretes locais e interestaduais',
+    description:
+      'Transporte de cargas de até 5 toneladas, com atendimento local, regional e interestadual sob consulta.',
+    images: ['/og-porto-belo.jpg'],
   },
   robots: {
     index: true,

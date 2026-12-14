@@ -36,7 +36,7 @@ export default function Home() {
     telephone: '+55 15 99609-8202',
     description:
       'Transporte de cargas de até 5 toneladas, com atendimento local, regional e interestadual sob consulta.',
-    image: 'https://portobelofretes.com.br/frota-industrial-adesivada.png',
+    image: 'https://portobelofretes.com.br/og-porto-belo.jpg',
     areaServed: [
       'Sorocaba',
       'Interior de São Paulo',
